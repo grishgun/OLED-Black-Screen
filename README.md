@@ -2,13 +2,18 @@
 
 **English** | [Русский](README.ru.md)
 
+[![Download Windows x64](https://img.shields.io/badge/Download-Windows%20x64-087f8c?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/grishgun/OLED-Black-Screen/releases/latest/download/OledBlackScreen.exe)
+
+**[Download EXE](https://github.com/grishgun/OLED-Black-Screen/releases/latest/download/OledBlackScreen.exe)** · [Download ZIP](https://github.com/grishgun/OLED-Black-Screen/releases/latest/download/OLED-Black-Screen-Windows-x64.zip) · [All releases](https://github.com/grishgun/OLED-Black-Screen/releases)
+
 A tiny, native Windows utility that displays a solid, truly black (`#000000`) image across all connected monitors without turning the displays off. Designed for OLED users who want to leave the desk without showing a static desktop.
 
-> **Preview release (v0.1.0-preview).** The source has been compiled into an x64 executable, but behavior has **not been validated in a live Windows session**. The executable is unsigned. Please test it before everyday use.
+> **Version v0.2.0.** Windows x64 builds are produced by GitHub Actions. Interactive behavior has **not been independently validated in a live Windows session**. The executable is unsigned. Please test it before everyday use.
 
 ## Features
 
 - Pure RGB `(0, 0, 0)` fullscreen overlay on all monitors.
+- Global **Ctrl+F11** hotkey to activate the black screen from any normal desktop application.
 - Left-click the tray icon to activate; right-click for startup and exit options.
 - **Black screen** in the desktop's right-click menu while the application is running. Windows 11 displays this under **Show more options**.
 - Dismiss with **any keyboard key, mouse button or wheel movement**. Merely moving the pointer does not dismiss it.
@@ -25,7 +30,7 @@ A tiny, native Windows utility that displays a solid, truly black (`#000000`) im
 
 ## Download and install
 
-1. Open the repository's **Releases** page and download `OledBlackScreen.exe` from the latest preview release. If there is no release yet, use the **Actions** build artifact or [compile from source](docs/BUILD.en.md).
+1. [Download OledBlackScreen.exe](https://github.com/grishgun/OLED-Black-Screen/releases/latest/download/OledBlackScreen.exe) or [download the ZIP](https://github.com/grishgun/OLED-Black-Screen/releases/latest/download/OLED-Black-Screen-Windows-x64.zip) and extract it. See [Releases](https://github.com/grishgun/OLED-Black-Screen/releases) for checksums and older versions.
 2. Move the EXE into a permanent directory, for example `C:\Tools\OLED-Black-Screen\`.
 3. Run `OledBlackScreen.exe`. Its icon appears in the system tray (possibly behind the chevron).
 4. Right-click the tray icon to enable **Автозапуск с Windows** (launch with Windows) if desired.
@@ -36,12 +41,15 @@ A tiny, native Windows utility that displays a solid, truly black (`#000000`) im
 
 | Action | Result |
 | --- | --- |
+| Ctrl+F11 | Show black screen (global hotkey) |
 | Left-click tray icon | Show black screen |
 | Right-click tray icon | Menu: Black screen, launch at startup, Exit |
 | Right-click empty desktop space → Show more options → Black screen | Show black screen |
 | Press any keyboard key | Exit black screen |
 | Press any mouse button or scroll | Exit black screen |
 | Move mouse pointer only | Stay on black screen |
+
+If another program already owns Ctrl+F11, the tray menu indicates that the hotkey is unavailable. The tray and desktop commands still work. The shortcut may overlap application-specific shortcuts (for example, in some editors). After dismissing the overlay, hotkey activation is briefly debounced (500 ms).
 
 The overlay covers the Windows *virtual desktop*, including multiple monitors. It does not change the monitor's brightness, color profile, HDR mode or power state.
 
@@ -75,7 +83,7 @@ The source is small enough to audit. For build instructions and technical detail
 
 ## Development
 
-The implementation is in [OledBlackScreen.c](OledBlackScreen.c), with an icon resource and the [Build-Windows.cmd](Build-Windows.cmd) script. GitHub Actions compiles the executable on a Windows runner. Every push to `main` produces an Actions artifact; the first successful main-branch build creates an unsigned v0.1.0-preview release; later releases can be dispatched manually.
+The implementation is in [OledBlackScreen.c](OledBlackScreen.c), with an icon resource and the [Build-Windows.cmd](Build-Windows.cmd) script. GitHub Actions compiles the executable on a Windows runner. Every push to `main` produces an Actions artifact. A new value in `VERSION` publishes a new release after a successful build, without overwriting an existing release.
 
 ## License
 

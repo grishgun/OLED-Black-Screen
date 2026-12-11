@@ -13,6 +13,8 @@
 #define MENU_BLACK 1001
 #define MENU_STARTUP 1002
 #define MENU_QUIT 1003
+#define HOTKEY_BLACK 2001
+#define HOTKEY_KEY VK_F11
 
 static const wchar_t *TRAY_CLASS = L"OledBlackScreenTrayWindow.v1";
 static const wchar_t *OVERLAY_CLASS = L"OledBlackScreenOverlay.v1";
@@ -25,6 +27,9 @@ static HANDLE singleton_mutex;
 static UINT taskbar_created;
 static int cursor_calls;
 static BOOL closing;
+static BOOL hotkey_registered;
+static BOOL activation_key_held;
+static ULONGLONG last_dismiss_tick;
 static wchar_t exe_path[MAX_PATH];
 static NOTIFYICONDATAW nid;
 
@@ -97,7 +102,16 @@ static void set_overlay_size(void) {
                      SWP_SHOWWINDOW);
 }
 static LRESULT CALLBACK key_hook(int ncode, WPARAM action, LPARAM data) {
-    (void)data;
+    if (ncode >= 0 && overlay_window) {
+        const KBDLLHOOKSTRUCT *key = (const KBDLLHOOKSTRUCT *)data;
+        // A held activation key may auto-repeat after the overlay appears.
+        // Ignore its repeats until release, but allow all fresh keys to dismiss.
+        if (activation_key_held && key->vkCode == HOTKEY_KEY) {
+            if (action == WM_KEYUP || action == WM_SYSKEYUP)
+                activation_key_held = FALSE;
+            return 1;
+        }
+    }
     if (ncode >= 0 && overlay_window &&
         (action == WM_KEYDOWN || action == WM_SYSKEYDOWN)) {
         if (!closing) {
@@ -125,6 +139,8 @@ static void hide_black(void) {
     HWND old = overlay_window;
     if (!old) return;
     overlay_window = NULL;
+    activation_key_held = FALSE;
+    last_dismiss_tick = GetTickCount64();
     if (keyboard_hook) { UnhookWindowsHookEx(keyboard_hook); keyboard_hook = NULL; }
     if (mouse_hook) { UnhookWindowsHookEx(mouse_hook); mouse_hook = NULL; }
     DestroyWindow(old);
@@ -169,7 +185,11 @@ static void show_black(void) {
 static void open_tray_menu(void) {
     HMENU menu = CreatePopupMenu();
     if (!menu) return;
-    AppendMenuW(menu, MF_STRING, MENU_BLACK, L"Black screen");
+    AppendMenuW(menu, MF_STRING, MENU_BLACK,
+                hotkey_registered ? L"Black screen\tCtrl+F11" : L"Black screen");
+    if (!hotkey_registered)
+        AppendMenuW(menu, MF_STRING | MF_GRAYED, 0,
+                    L"Ctrl+F11 (недоступно)");
     AppendMenuW(menu, MF_SEPARATOR, 0, NULL);
     AppendMenuW(menu, MF_STRING | (startup_enabled() ? MF_CHECKED : 0),
                 MENU_STARTUP, L"Автозапуск с Windows");
@@ -212,6 +232,14 @@ static LRESULT CALLBACK tray_proc(HWND wnd, UINT message, WPARAM wp, LPARAM lp) 
         return 0;
     }
     switch (message) {
+    case WM_HOTKEY:
+        if (wp == HOTKEY_BLACK && hotkey_registered && !overlay_window &&
+            (!last_dismiss_tick || GetTickCount64() - last_dismiss_tick >= 500)) {
+            activation_key_held = (GetAsyncKeyState(HOTKEY_KEY) & 0x8000) != 0;
+            show_black();
+            if (!overlay_window) activation_key_held = FALSE;
+        }
+        return 0;
     case WM_BLACK: show_black(); return 0;
     case WM_UNBLACK: hide_black(); return 0;
     case WM_TRAY:
@@ -226,6 +254,10 @@ static LRESULT CALLBACK tray_proc(HWND wnd, UINT message, WPARAM wp, LPARAM lp) 
         }
         return 0;
     case WM_DESTROY:
+        if (hotkey_registered) {
+            UnregisterHotKey(wnd, HOTKEY_BLACK);
+            hotkey_registered = FALSE;
+        }
         hide_black();
         set_tray_icon(NIM_DELETE);
         uninstall_desktop_menu();
@@ -265,6 +297,8 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR command, int s
                                   CW_USEDEFAULT, CW_USEDEFAULT, 0, 0,
                                   NULL, NULL, instance, NULL);
     if (!tray_window) return 1;
+    hotkey_registered = RegisterHotKey(tray_window, HOTKEY_BLACK,
+                                       MOD_CONTROL | MOD_NOREPEAT, HOTKEY_KEY);
     set_tray_icon(NIM_ADD);
     install_desktop_menu();
     MSG msg;
