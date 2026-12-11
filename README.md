@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" alt="OLED Black Screen" width="144" height="144"></p>
+
 # OLED Black Screen
 
 **English** | [Русский](README.ru.md)
@@ -8,7 +10,7 @@
 
 A tiny, native Windows utility that displays a solid, truly black (`#000000`) image across all connected monitors without turning the displays off. Designed for OLED users who want to leave the desk without showing a static desktop.
 
-> **Version v0.2.0.** Windows x64 builds are produced by GitHub Actions. Interactive behavior has **not been independently validated in a live Windows session**. The executable is unsigned. Please test it before everyday use.
+> **Version v0.2.1.** Windows x64 builds are produced by GitHub Actions. Interactive behavior has **not been independently validated in a live Windows session**. The executable is unsigned. Please test it before everyday use.
 
 ## Features
 

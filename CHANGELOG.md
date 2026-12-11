@@ -1,5 +1,17 @@
 # Changelog / История изменений
 
+## v0.2.1 — eclipse logo / новый логотип «Затмение»
+
+**English**
+- New eclipse branding in the Windows executable, system tray, desktop context menu, GitHub documentation and release page.
+- Multi-resolution icon (16, 24, 32, 48, 64, 128 and 256 px).
+- Functionality and Ctrl+F11 hotkey unchanged.
+
+**Русский**
+- Новый логотип «Затмение» в EXE, системном трее, контекстном меню рабочего стола, документации GitHub и на странице релиза.
+- Иконка в семи размерах: 16, 24, 32, 48, 64, 128 и 256 пикселей.
+- Функционал и горячая клавиша Ctrl+F11 не изменены.
+
 ## v0.2.0 — global hotkey / глобальная горячая клавиша
 
 **English**
