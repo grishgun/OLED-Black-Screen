@@ -18,15 +18,15 @@ Build-Windows.cmd
 
 The script compiles `OledBlackScreen.c`, compiles `OledBlackScreen.rc` (embedding `icon.ico`), and links `OledBlackScreen.exe` for Windows x64.
 
-The program uses standard Windows DLL imports, a custom entry point, and no C runtime dependency. The `/NODEFAULTLIB` option means adding C library functions in the future may require updating the build.
+The program uses standard Windows DLL imports and statically links the MSVC C runtime (`/MT`); no separate VC runtime installation is needed.
 
-## CI / publishing a preview
+## CI / publishing a release
 
 The workflow is at `.github/workflows/release.yml`:
 
 - Every push to `main` builds the app and uploads `OLED-Black-Screen-Windows-x64` under the **Actions** run.
-- The first successful build on `main` automatically creates `v0.1.0-preview` (if not already present). For later releases, open **Actions → Windows build and release → Run workflow** and supply a version such as `v0.1.0-preview`.
-- The workflow builds again and attaches `OledBlackScreen.exe` to a **prerelease**. It needs GitHub Actions enabled and `GITHUB_TOKEN` with `contents: write`.
+- Update `VERSION` to a new `vX.Y.Z` value and push the changes to `main`. After a successful build, Actions creates the corresponding public release if it does not exist.
+- The release contains `OledBlackScreen.exe`, `OLED-Black-Screen-Windows-x64.zip`, and `SHA256SUMS.txt`. Existing releases are not overwritten. GitHub Actions needs `contents: write`.
 
 Do not describe a CI build as a tested release: compiling successfully does not prove correctness at runtime.
 
@@ -34,7 +34,7 @@ Do not describe a CI build as a tested release: compiling successfully does not 
 
 1. Launch the app; verify the tray icon appears and the process consumes negligible CPU when idle.
 2. Toggle autostart and verify it works after signing in again.
-3. Invoke **Black screen** from both the tray and the classic desktop context menu.
+3. Invoke **Black screen** from the tray, the classic desktop context menu, and Ctrl+F11 while another app has focus. Hold F11 to check that auto-repeat does not immediately dismiss the overlay.
 4. Verify true black on every attached monitor, with HDR enabled and disabled if applicable.
 5. Verify pointer movement alone does not dismiss, but a key, button or wheel does.
 6. Check that keyboard and mouse work normally after closing the overlay.
