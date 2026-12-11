@@ -10,6 +10,8 @@
 
 **How do I activate the black screen from another app?** Press Ctrl+F11 while OLED Black Screen is running. If the combination is unavailable, the tray menu indicates this; tray and desktop activation still work. Application-specific shortcuts can overlap.
 
+**Will my game minimize?** The overlay no longer requests focus. Borderless games should be more compatible; exclusive fullscreen games may still minimize or render above it. Pause the game first: raw input and controller input are not guaranteed to be blocked. No injection or graphics API hooking is used.
+
 **What exits black screen?** Any key, mouse button, or wheel event. Moving the pointer alone does not. A Ctrl+Alt+Del secure screen and other system dialogs are outside the overlay's control.
 
 **Does it use a lot of resources?** There is no polling loop or periodic timer; the application waits for Win32 messages when idle. Exact RAM and CPU use has not been measured on a Windows test system.

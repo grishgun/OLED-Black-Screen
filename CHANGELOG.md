@@ -1,5 +1,19 @@
 # Changelog / История изменений
 
+## v0.2.2 — focus-preserving overlay / сохранение фокуса
+
+**English**
+- Show the overlay using WS_EX_NOACTIVATE and SWP_NOACTIVATE; no forced foreground or keyboard focus.
+- Prevent mouse activation of the overlay.
+- Improve compatibility with borderless games; exclusive fullscreen coverage and focus preservation are not guaranteed.
+- Hotkey, input dismissal, logo and autostart unchanged. Interactive game testing pending.
+
+**Русский**
+- Чёрное окно отображается без принудительного захвата фокуса (WS_EX_NOACTIVATE, SWP_NOACTIVATE).
+- Предотвращена активация окна мышью.
+- Улучшение совместимости с безрамочными играми; перекрытие эксклюзивного Fullscreen и сохранение фокуса не гарантируются.
+- Хоткей, выход по вводу, логотип и автозапуск сохранены. Проверка в играх ещё предстоит.
+
 ## v0.2.1 — eclipse logo / новый логотип «Затмение»
 
 **English**

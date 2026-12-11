@@ -10,12 +10,13 @@
 
 A tiny, native Windows utility that displays a solid, truly black (`#000000`) image across all connected monitors without turning the displays off. Designed for OLED users who want to leave the desk without showing a static desktop.
 
-> **Version v0.2.1.** Windows x64 builds are produced by GitHub Actions. Interactive behavior has **not been independently validated in a live Windows session**. The executable is unsigned. Please test it before everyday use.
+> **Version v0.2.2.** Windows x64 builds are produced by GitHub Actions. Interactive behavior has **not been independently validated in a live Windows session**. The executable is unsigned. Please test it before everyday use.
 
 ## Features
 
 - Pure RGB `(0, 0, 0)` fullscreen overlay on all monitors.
 - Global **Ctrl+F11** hotkey to activate the black screen from any normal desktop application.
+- Non-activating overlay: keeps the current application focused where supported, improving compatibility with borderless games.
 - Left-click the tray icon to activate; right-click for startup and exit options.
 - **Black screen** in the desktop's right-click menu while the application is running. Windows 11 displays this under **Show more options**.
 - Dismiss with **any keyboard key, mouse button or wheel movement**. Merely moving the pointer does not dismiss it.
@@ -54,6 +55,10 @@ A tiny, native Windows utility that displays a solid, truly black (`#000000`) im
 If another program already owns Ctrl+F11, the tray menu indicates that the hotkey is unavailable. The tray and desktop commands still work. The shortcut may overlap application-specific shortcuts (for example, in some editors). After dismissing the overlay, hotkey activation is briefly debounced (500 ms).
 
 The overlay covers the Windows *virtual desktop*, including multiple monitors. It does not change the monitor's brightness, color profile, HDR mode or power state.
+
+### Games
+
+The overlay no longer requests foreground focus. Borderless fullscreen is recommended if a game cannot be covered in exclusive fullscreen. A true exclusive fullscreen game may still minimize or render above the overlay. The app does not pause games or guarantee suppression of raw input or controller input; pause the game before blanking the screen. No game-process injection or graphics API hooking is used. Interactive gaming behavior of this release is not yet validated.
 
 ## Remove the app
 

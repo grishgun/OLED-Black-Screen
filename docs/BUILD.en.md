@@ -40,5 +40,6 @@ Do not describe a CI build as a tested release: compiling successfully does not 
 6. Check that keyboard and mouse work normally after closing the overlay.
 7. Exit and verify that the tray icon and desktop menu item disappear.
 8. Test recovery after Explorer restarts and after changing display configuration.
+9. With a paused game, test Ctrl+F11 in borderless and exclusive fullscreen separately; verify black coverage, unchanged foreground focus where supported, dismissal, and normal input afterward.
 
 The project cannot guarantee behavior under elevated secure desktops, lock screens, exclusive full-screen apps, Remote Desktop, or multiple conflicting overlays.

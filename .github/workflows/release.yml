@@ -51,6 +51,6 @@ jobs:
           if ($LASTEXITCODE -eq 0) {
             Write-Host "Release $tag already exists; not overwriting."
           } else {
-            gh release create $tag OledBlackScreen.exe OLED-Black-Screen-Windows-x64.zip SHA256SUMS.txt --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "OLED Black Screen $tag" --notes "![OLED Black Screen](https://raw.githubusercontent.com/$env:GITHUB_REPOSITORY/$tag/assets/logo.png)`n`nPortable unsigned Windows x64 build. Global Ctrl+F11 hotkey. Download the EXE or ZIP below. See [Changelog](https://github.com/$env:GITHUB_REPOSITORY/blob/$tag/CHANGELOG.md) for changes. Interactive Windows testing is still pending." --latest
+            gh release create $tag OledBlackScreen.exe OLED-Black-Screen-Windows-x64.zip SHA256SUMS.txt --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "OLED Black Screen $tag" --notes "![OLED Black Screen](https://raw.githubusercontent.com/$env:GITHUB_REPOSITORY/$tag/assets/logo.png)`n`nPortable unsigned Windows x64 build. Global Ctrl+F11 hotkey. Non-activating black overlay; improved borderless game compatibility. Exclusive fullscreen is not guaranteed. Download the EXE or ZIP below. See [Changelog](https://github.com/$env:GITHUB_REPOSITORY/blob/$tag/CHANGELOG.md) for changes. Interactive Windows testing is still pending." --latest
             if ($LASTEXITCODE -ne 0) { throw "Release failed" }
           }

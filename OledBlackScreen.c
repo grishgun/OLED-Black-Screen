@@ -99,7 +99,7 @@ static void set_overlay_size(void) {
         SetWindowPos(overlay_window, HWND_TOPMOST,
                      GetSystemMetrics(SM_XVIRTUALSCREEN), GetSystemMetrics(SM_YVIRTUALSCREEN),
                      GetSystemMetrics(SM_CXVIRTUALSCREEN), GetSystemMetrics(SM_CYVIRTUALSCREEN),
-                     SWP_SHOWWINDOW);
+                     SWP_SHOWWINDOW | SWP_NOACTIVATE);
 }
 static LRESULT CALLBACK key_hook(int ncode, WPARAM action, LPARAM data) {
     if (ncode >= 0 && overlay_window) {
@@ -154,7 +154,8 @@ static void hide_black(void) {
 static void show_black(void) {
     if (overlay_window) return;
     HINSTANCE instance = GetModuleHandleW(NULL);
-    HWND window = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW, OVERLAY_CLASS, L"",
+    HWND window = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
+                                  OVERLAY_CLASS, L"",
                                   WS_POPUP, GetSystemMetrics(SM_XVIRTUALSCREEN),
                                   GetSystemMetrics(SM_YVIRTUALSCREEN),
                                   GetSystemMetrics(SM_CXVIRTUALSCREEN),
@@ -177,10 +178,9 @@ static void show_black(void) {
         result = ShowCursor(FALSE);
         ++cursor_calls;
     }
+    // Keep the foreground application active: do not activate or focus the overlay.
+    // set_overlay_size shows it with SWP_NOACTIVATE, also on display changes.
     set_overlay_size();
-    ShowWindow(window, SW_SHOW);
-    SetForegroundWindow(window);
-    SetFocus(window);
 }
 static void open_tray_menu(void) {
     HMENU menu = CreatePopupMenu();
@@ -205,6 +205,7 @@ static void open_tray_menu(void) {
     DestroyMenu(menu);
 }
 static LRESULT CALLBACK overlay_proc(HWND wnd, UINT message, WPARAM wp, LPARAM lp) {
+    if (message == WM_MOUSEACTIVATE) return MA_NOACTIVATEANDEAT;
     if (message == WM_SETCURSOR) { SetCursor(NULL); return TRUE; }
     if (message == WM_ERASEBKGND) return 1;
     if (message == WM_PAINT) {
